@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>纽约华人社区新闻播报</title>
+    <link>https://appleinlight-pos.github.io/nyc-chinese-news/</link>
+    <atom:link href="https://appleinlight-pos.github.io/nyc-chinese-news/feed.xml" rel="self" type="application/rss+xml"/>
+    <language>zh-cn</language>
+    <description>每天纽约时间 6:00 早间版、22:00 晚间版，纽约华人社区财经、科技、移民政策与社区犯罪安全语音播报。</description>
+    <lastBuildDate>Fri, 25 Dec 2026 12:28:28 +0000</lastBuildDate>
+    <generator>nyc-chinese-news tools/make_feed.py</generator>
+    <itunes:author>纽约华人社区新闻播报</itunes:author>
+    <itunes:summary>每天两期（6:00 / 22:00 纽约时间）的纽约华人社区新闻语音播报：财经、科技、移民政策、社区犯罪与安全。</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:category text="News"><itunes:category text="Daily News"/></itunes:category>
+    <itunes:owner>
+      <itunes:name>纽约华人社区新闻播报</itunes:name>
+      <itunes:email>huijialuo2026@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://appleinlight-pos.github.io/nyc-chinese-news/assets/cover.jpg"/>
+    <image><url>https://appleinlight-pos.github.io/nyc-chinese-news/assets/cover.jpg</url><title>纽约华人社区新闻播报</title><link>https://appleinlight-pos.github.io/nyc-chinese-news/</link></image>
+    <item>
+      <title>2026年12月24日特刊｜平安夜特刊：纽约华人社区的财经、科技、移民与安全要闻</title>
+      <link>https://appleinlight-pos.github.io/nyc-chinese-news/archive/2026-12-24-special.html</link>
+      <guid isPermaLink="true">https://appleinlight-pos.github.io/nyc-chinese-news/archive/2026-12-24-special.html</guid>
+      <pubDate>Thu, 24 Dec 2026 13:00:00 +0000</pubDate>
+      <description>2026年12月24日 · 特刊。纽约华人社区财经、科技、移民政策与社区安全语音播报。</description>
+      <itunes:title>平安夜特刊：纽约华人社区的财经、科技、移民与安全要闻</itunes:title>
+      <itunes:summary>2026年12月24日 · 特刊。纽约华人社区财经、科技、移民政策与社区安全语音播报。</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>646</itunes:duration>
+      <enclosure url="https://appleinlight-pos.github.io/nyc-chinese-news/assets/audio/2026-12-24-special.mp3" length="2586188" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>

@@ -3,6 +3,7 @@
   [ValidateSet('am','pm','special')][string]$Edition = 'am',
   [string]$Headline = '',
   [Parameter(Mandatory=$true)][string]$BodyHtmlFile,
+  [string]$AudioFile = '',
   [switch]$NoPush
 )
 $ErrorActionPreference = 'Stop'
@@ -20,10 +21,34 @@ $DateCn  = '{0}年{1}月{2}日' -f $DateObj.Year, $DateObj.Month, $DateObj.Day
 
 $Body = [System.IO.File]::ReadAllText((Resolve-Path $BodyHtmlFile), [System.Text.Encoding]::UTF8).Trim()
 
+# audio (optional): auto-detect assets/audio/<date>-<edition>.mp3
+if ($AudioFile -eq '') {
+  $autoAudio = Join-Path $RepoRoot ("assets\audio\{0}-{1}.mp3" -f $Date, $Edition)
+  if (Test-Path -LiteralPath $autoAudio) { $AudioFile = $autoAudio }
+}
+$HasAudio = ($AudioFile -ne '' -and (Test-Path -LiteralPath $AudioFile))
+$AudioName = if ($HasAudio) { Split-Path -Leaf $AudioFile } else { '' }
+
 if ($Headline -ne '') { $H1 = $Headline } else { $H1 = $SiteName }
 $PageTitle = "$DateCn$EditionLabel · $H1"
 
 function Build-Page([string]$root) {
+  $playerBlock = ''
+  if ($HasAudio) {
+    $audioHref = "${root}assets/audio/$AudioName"
+    $h1Attr = [System.Net.WebUtility]::HtmlEncode($H1)
+    $playerBlock = @"
+  <section class="player">
+    <div class="player-title">🎧 语音播报 <span class="player-hint">戴上耳机，点一下就能听</span></div>
+    <audio controls preload="metadata" src="$audioHref" data-title="$h1Attr" data-date="$DateCn · $EditionLabel" data-cover="${root}assets/cover.jpg">
+      <source src="$audioHref" type="audio/mpeg">
+      您的浏览器不支持音频播放，<a href="$audioHref">点此下载 MP3</a>。
+    </audio>
+    <div class="player-links"><a href="$audioHref" download>下载 MP3</a> · <a href="${root}feed.xml">播客 RSS 订阅</a></div>
+  </section>
+  <script src="${root}assets/player.js" defer></script>
+"@
+  }
   $h = @"
 <!doctype html>
 <html lang="zh-CN">
@@ -32,6 +57,9 @@ function Build-Page([string]$root) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$PageTitle</title>
 <meta name="description" content="纽约华人社区每日新闻播报：财经、科技、移民政策、社区犯罪与安全。">
+<link rel="alternate" type="application/rss+xml" title="纽约华人社区新闻播报 · 播客" href="${root}feed.xml">
+<link rel="icon" href="${root}assets/cover.jpg">
+<link rel="apple-touch-icon" href="${root}assets/cover.jpg">
 <link rel="stylesheet" href="${root}assets/style.css">
 </head>
 <body>
@@ -51,12 +79,13 @@ function Build-Page([string]$root) {
     <h1>$H1</h1>
     <div class="issue-date">$DateCn · $EditionLabel</div>
   </div>
+$playerBlock
   <article class="content">
 $Body
   </article>
   <p class="issue-foot">本期播报由 AI 汇总公开新闻源自动生成，内容以原始报道为准 · <a href="$SiteUrl">$SiteUrl</a></p>
 </main>
-<footer class="site-footer"><div class="wrap">$SiteName · <a href="${root}archive/index.html">往期归档</a> · <a href="$RepoUrl">源仓库</a></div></footer>
+<footer class="site-footer"><div class="wrap">$SiteName · <a href="${root}archive/index.html">往期归档</a> · <a href="${root}feed.xml">播客订阅</a> · <a href="$RepoUrl">源仓库</a></div></footer>
 </body>
 </html>
 "@
@@ -90,6 +119,7 @@ Get-ChildItem -LiteralPath $archiveDir -Filter '*.html' -File | Where-Object { $
       Order = $order[$e]
       Label = $Labels[$e]
       Title = $t
+      Audio = (Test-Path -LiteralPath (Join-Path $RepoRoot ("assets\audio\{0}.mp3" -f $_.BaseName)))
     }
   }
 }
@@ -100,7 +130,8 @@ $sorted = $items | Sort-Object @{ Expression = { $_.Date }; Descending = $true }
 $liSb = New-Object System.Text.StringBuilder
 foreach ($it in $sorted) {
   $t = [System.Net.WebUtility]::HtmlEncode($it.Title)
-  [void]$liSb.AppendLine("    <li><span class=`"d`">$($it.Date) · $($it.Label)</span><a class=`"t`" href=`"$($it.File)`">$t</a></li>")
+  $mark = if ($it.Audio) { '<span class="aicon" title="含语音播报">🎧</span>' } else { '' }
+  [void]$liSb.AppendLine("    <li><span class=`"d`">$($it.Date) · $($it.Label)</span><a class=`"t`" href=`"$($it.File)`">$mark$t</a></li>")
 }
 $count = @($sorted).Count
 $archiveHtml = @"
@@ -126,7 +157,7 @@ $archiveHtml = @"
 <main class="wrap">
   <div class="issue-head">
     <h1>往期归档</h1>
-    <div class="issue-date">共 $count 期 · 每天 6:00（早间版）与 22:00（晚间版）更新，纽约时间</div>
+    <div class="issue-date">共 $count 期 · 每天 6:00（早间版）与 22:00（晚间版）更新，纽约时间 · <a href="../feed.xml">播客 RSS</a></div>
   </div>
   <ul class="archive-list">
 $($liSb.ToString().TrimEnd())
@@ -138,9 +169,16 @@ $($liSb.ToString().TrimEnd())
 "@
 [System.IO.File]::WriteAllText((Join-Path $archiveDir 'index.html'), $archiveHtml, $Utf8NoBom)
 
-Write-Output ("publish: wrote archive/{0}-{1}.html, index.html, archive/index.html ({2} issues total)" -f $Date, $Edition, $count)
+Write-Output ("publish: wrote archive/{0}-{1}.html, index.html, archive/index.html ({2} issues total) audio={3}" -f $Date, $Edition, $count, $(if ($HasAudio) { $AudioName } else { 'none' }))
 
-# 4) commit & push
+# 4) rebuild podcast feed (feed.xml)
+$feedBuilder = Join-Path $PSScriptRoot 'make_feed.py'
+if (Test-Path -LiteralPath $feedBuilder) {
+  & python $feedBuilder
+  if ($LASTEXITCODE -ne 0) { Write-Output "publish: WARNING feed builder failed (exit $LASTEXITCODE)" }
+}
+
+# 5) commit & push
 if (-not $NoPush) {
   & git -C $RepoRoot add -A
   & git -C $RepoRoot diff --cached --quiet

@@ -35,10 +35,17 @@ nav a:hover{color:var(--accent)}
 .archive-list .d{color:var(--muted);font-size:13px;min-width:96px;flex:none}
 .archive-list .t{font-weight:600}
 .empty{color:var(--muted)}
+.player{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:14px 18px 12px;margin:14px 0 0}
+.player-title{font-weight:700;font-size:15px;margin-bottom:8px}
+.player-hint{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.player audio{width:100%;height:44px;display:block}
+.player-links{margin-top:8px;font-size:13px;color:var(--muted)}
+.aicon{margin-right:5px}
 @media (max-width:560px){
   .content{padding:4px 16px 16px}
   .issue-head h1{font-size:23px}
   .brand{font-size:15px}
   nav a{margin-left:10px;font-size:13px}
   .archive-list li{flex-direction:column;gap:2px}
+  .player{padding:12px 14px 10px}
 }
