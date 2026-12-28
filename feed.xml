@@ -6,7 +6,7 @@
     <atom:link href="https://appleinlight-pos.github.io/nyc-chinese-news/feed.xml" rel="self" type="application/rss+xml"/>
     <language>zh-cn</language>
     <description>每天纽约时间 6:00 早间版、22:00 晚间版，纽约华人社区财经、科技、移民政策与社区犯罪安全语音播报。</description>
-    <lastBuildDate>Mon, 28 Dec 2026 03:08:05 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 11:11:41 +0000</lastBuildDate>
     <generator>nyc-chinese-news tools/make_feed.py</generator>
     <itunes:author>纽约华人社区新闻播报</itunes:author>
     <itunes:summary>每天两期（6:00 / 22:00 纽约时间）的纽约华人社区新闻语音播报：财经、科技、移民政策、社区犯罪与安全。</itunes:summary>
@@ -19,6 +19,18 @@
     </itunes:owner>
     <itunes:image href="https://appleinlight-pos.github.io/nyc-chinese-news/assets/cover.jpg"/>
     <image><url>https://appleinlight-pos.github.io/nyc-chinese-news/assets/cover.jpg</url><title>纽约华人社区新闻播报</title><link>https://appleinlight-pos.github.io/nyc-chinese-news/</link></image>
+    <item>
+      <title>2026年12月28日早间版｜早间版：中国AI法草案首度送审，台湾34年首超中国成美第3大进口来源，ICE一年在纽约拆散1288个家庭</title>
+      <link>https://appleinlight-pos.github.io/nyc-chinese-news/archive/2026-12-28-am.html</link>
+      <guid isPermaLink="true">https://appleinlight-pos.github.io/nyc-chinese-news/archive/2026-12-28-am.html</guid>
+      <pubDate>Mon, 28 Dec 2026 11:00:00 +0000</pubDate>
+      <description>2026年12月28日 · 早间版。纽约华人社区财经、科技、移民政策与社区安全语音播报。</description>
+      <itunes:title>早间版：中国AI法草案首度送审，台湾34年首超中国成美第3大进口来源，ICE一年在纽约拆散1288个家庭</itunes:title>
+      <itunes:summary>2026年12月28日 · 早间版。纽约华人社区财经、科技、移民政策与社区安全语音播报。</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>1117</itunes:duration>
+      <enclosure url="https://appleinlight-pos.github.io/nyc-chinese-news/assets/audio/2026-12-28-am.mp3" length="4470188" type="audio/mpeg"/>
+    </item>
     <item>
       <title>2026年12月27日晚间版｜晚间版：川普拒签对华芯片管制法案，华埠非法摊贩乱象引担忧，东北风暴升级新泽西进入紧急状态</title>
       <link>https://appleinlight-pos.github.io/nyc-chinese-news/archive/2026-12-27-pm.html</link>
