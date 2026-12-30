@@ -6,7 +6,7 @@
     <atom:link href="https://appleinlight-pos.github.io/nyc-chinese-news/feed.xml" rel="self" type="application/rss+xml"/>
     <language>zh-cn</language>
     <description>每天纽约时间 6:00 早间版、22:00 晚间版，纽约华人社区财经、科技、移民政策与社区犯罪安全语音播报。</description>
-    <lastBuildDate>Tue, 29 Dec 2026 11:12:04 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 03:09:48 +0000</lastBuildDate>
     <generator>nyc-chinese-news tools/make_feed.py</generator>
     <itunes:author>纽约华人社区新闻播报</itunes:author>
     <itunes:summary>每天两期（6:00 / 22:00 纽约时间）的纽约华人社区新闻语音播报：财经、科技、移民政策、社区犯罪与安全。</itunes:summary>
@@ -19,6 +19,18 @@
     </itunes:owner>
     <itunes:image href="https://appleinlight-pos.github.io/nyc-chinese-news/assets/cover.jpg"/>
     <image><url>https://appleinlight-pos.github.io/nyc-chinese-news/assets/cover.jpg</url><title>纽约华人社区新闻播报</title><link>https://appleinlight-pos.github.io/nyc-chinese-news/</link></image>
+    <item>
+      <title>2026年12月29日晚间版｜晚间版：国家电网拟涨纽约市燃气费 家庭年增约410美元，谷歌Gemini代码遭窃，拉瓜迪亚机场炸弹威胁有惊无险</title>
+      <link>https://appleinlight-pos.github.io/nyc-chinese-news/archive/2026-12-29-pm.html</link>
+      <guid isPermaLink="true">https://appleinlight-pos.github.io/nyc-chinese-news/archive/2026-12-29-pm.html</guid>
+      <pubDate>Wed, 30 Dec 2026 03:00:00 +0000</pubDate>
+      <description>2026年12月29日 · 晚间版。纽约华人社区财经、科技、移民政策与社区安全语音播报。</description>
+      <itunes:title>晚间版：国家电网拟涨纽约市燃气费 家庭年增约410美元，谷歌Gemini代码遭窃，拉瓜迪亚机场炸弹威胁有惊无险</itunes:title>
+      <itunes:summary>2026年12月29日 · 晚间版。纽约华人社区财经、科技、移民政策与社区安全语音播报。</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>1278</itunes:duration>
+      <enclosure url="https://appleinlight-pos.github.io/nyc-chinese-news/assets/audio/2026-12-29-pm.mp3" length="5111660" type="audio/mpeg"/>
+    </item>
     <item>
       <title>2026年12月29日早间版｜早间版：纽约生活成本时间报告出炉，四州总检察长告OpenAI等忽视AI安全，华埠大乘寺收到仇亚威胁信</title>
       <link>https://appleinlight-pos.github.io/nyc-chinese-news/archive/2026-12-29-am.html</link>
