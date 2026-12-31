@@ -6,7 +6,7 @@
     <atom:link href="https://appleinlight-pos.github.io/nyc-chinese-news/feed.xml" rel="self" type="application/rss+xml"/>
     <language>zh-cn</language>
     <description>每天纽约时间 6:00 早间版、22:00 晚间版，纽约华人社区财经、科技、移民政策与社区犯罪安全语音播报。</description>
-    <lastBuildDate>Wed, 30 Dec 2026 11:36:54 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 03:08:21 +0000</lastBuildDate>
     <generator>nyc-chinese-news tools/make_feed.py</generator>
     <itunes:author>纽约华人社区新闻播报</itunes:author>
     <itunes:summary>每天两期（6:00 / 22:00 纽约时间）的纽约华人社区新闻语音播报：财经、科技、移民政策、社区犯罪与安全。</itunes:summary>
@@ -19,6 +19,18 @@
     </itunes:owner>
     <itunes:image href="https://appleinlight-pos.github.io/nyc-chinese-news/assets/cover.jpg"/>
     <image><url>https://appleinlight-pos.github.io/nyc-chinese-news/assets/cover.jpg</url><title>纽约华人社区新闻播报</title><link>https://appleinlight-pos.github.io/nyc-chinese-news/</link></image>
+    <item>
+      <title>2026年12月30日晚间版｜晚间版：州长市长拨190万助ICE在押者维权，美超微案曝辉达检查员受贿，Snap最高5亿和解限青少年，FBI悬红2万缉J线割人嫌犯</title>
+      <link>https://appleinlight-pos.github.io/nyc-chinese-news/archive/2026-12-30-pm.html</link>
+      <guid isPermaLink="true">https://appleinlight-pos.github.io/nyc-chinese-news/archive/2026-12-30-pm.html</guid>
+      <pubDate>Thu, 31 Dec 2026 03:00:00 +0000</pubDate>
+      <description>2026年12月30日 · 晚间版。纽约华人社区财经、科技、移民政策与社区安全语音播报。</description>
+      <itunes:title>晚间版：州长市长拨190万助ICE在押者维权，美超微案曝辉达检查员受贿，Snap最高5亿和解限青少年，FBI悬红2万缉J线割人嫌犯</itunes:title>
+      <itunes:summary>2026年12月30日 · 晚间版。纽约华人社区财经、科技、移民政策与社区安全语音播报。</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>1347</itunes:duration>
+      <enclosure url="https://appleinlight-pos.github.io/nyc-chinese-news/assets/audio/2026-12-30-pm.mp3" length="5388140" type="audio/mpeg"/>
+    </item>
     <item>
       <title>2026年12月30日早间版｜早间版：8大道华妇送回收物遭倒车货车夹毙，MTA公布IBX轻轨环评，Meta被曝10亿美元购书扫描，州长拨逾10亿建平价住宅</title>
       <link>https://appleinlight-pos.github.io/nyc-chinese-news/archive/2026-12-30-am.html</link>
