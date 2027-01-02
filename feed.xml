@@ -6,7 +6,7 @@
     <atom:link href="https://appleinlight-pos.github.io/nyc-chinese-news/feed.xml" rel="self" type="application/rss+xml"/>
     <language>zh-cn</language>
     <description>每天纽约时间 6:00 早间版、22:00 晚间版，纽约华人社区财经、科技、移民政策与社区犯罪安全语音播报。</description>
-    <lastBuildDate>Sat, 02 Jan 2027 03:07:02 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 11:11:15 +0000</lastBuildDate>
     <generator>nyc-chinese-news tools/make_feed.py</generator>
     <itunes:author>纽约华人社区新闻播报</itunes:author>
     <itunes:summary>每天两期（6:00 / 22:00 纽约时间）的纽约华人社区新闻语音播报：财经、科技、移民政策、社区犯罪与安全。</itunes:summary>
@@ -19,6 +19,18 @@
     </itunes:owner>
     <itunes:image href="https://appleinlight-pos.github.io/nyc-chinese-news/assets/cover.jpg"/>
     <image><url>https://appleinlight-pos.github.io/nyc-chinese-news/assets/cover.jpg</url><title>纽约华人社区新闻播报</title><link>https://appleinlight-pos.github.io/nyc-chinese-news/</link></image>
+    <item>
+      <title>2027年1月2日早间版｜早间版：伊朗禁油轮油价看涨，纽约航空大乱，华人三命案续审，Anthropic承认数据外流</title>
+      <link>https://appleinlight-pos.github.io/nyc-chinese-news/archive/2027-01-02-am.html</link>
+      <guid isPermaLink="true">https://appleinlight-pos.github.io/nyc-chinese-news/archive/2027-01-02-am.html</guid>
+      <pubDate>Sat, 02 Jan 2027 11:00:00 +0000</pubDate>
+      <description>2027年1月2日 · 早间版。纽约华人社区财经、科技、移民政策与社区安全语音播报。</description>
+      <itunes:title>早间版：伊朗禁油轮油价看涨，纽约航空大乱，华人三命案续审，Anthropic承认数据外流</itunes:title>
+      <itunes:summary>2027年1月2日 · 早间版。纽约华人社区财经、科技、移民政策与社区安全语音播报。</itunes:summary>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:duration>2075</itunes:duration>
+      <enclosure url="https://appleinlight-pos.github.io/nyc-chinese-news/assets/audio/2027-01-02-am.mp3" length="8302028" type="audio/mpeg"/>
+    </item>
     <item>
       <title>2027年1月1日晚间版｜晚间版：东村货车爆炸8伤，布朗士元旦枪案成2027首起凶杀，纽约州AI监管新法生效</title>
       <link>https://appleinlight-pos.github.io/nyc-chinese-news/archive/2027-01-01-pm.html</link>
